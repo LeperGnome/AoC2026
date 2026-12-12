@@ -74,7 +74,7 @@ def pt1():
 
 def print_map():
     coord_to_name = {}
-    factor = 20
+    factor = 10
     factored_coord_to_name = {}
 
     maxx, maxy = 0, 0
@@ -87,7 +87,6 @@ def print_map():
         if f_c in factored_coord_to_name:
             ov_cnt += 1
         factored_coord_to_name[f_c] = name
-        # print(f_c)
 
         maxx = max(maxx, coord[0])
         maxy = max(maxy, coord[1])
@@ -98,21 +97,14 @@ def print_map():
     print(f"overlapped due to factoring: {ov_cnt}")
     print(f"x: {minx}-{maxx}, y: {miny}-{maxy}")
 
-    trim_coef = 0
 
     f_maxx = maxx // factor
     f_minx = minx // factor
-    centerx = (f_maxx-f_minx)//2
-    f_maxx = f_maxx - int(centerx*trim_coef)
-    f_minx = f_minx + int(centerx*trim_coef)
 
     f_maxy = maxy // factor
     f_miny = miny // factor
-    centery = (f_maxy-f_miny)//2
-    f_maxy = f_maxy - int(centery*trim_coef)
-    f_miny = f_miny + int(centery*trim_coef)
-    
-    print(f"Factored and trimmed x: {f_minx}-{f_maxx}, y: {f_miny}-{f_maxy}")
+
+    print(f"Factored x: {f_minx}-{f_maxx}, y: {f_miny}-{f_maxy}")
 
     cnt = 0
 
@@ -138,8 +130,9 @@ def pt2():
 
     print_map()
 
-
-
+    # I didn't see any X, gave up, went to reddit and 
+    # it turned that the solution is through Gauss-Jordan elimination,
+    # which I'm not writing myself and I see no point in using a lib.
 
 pt1()
 pt2()
